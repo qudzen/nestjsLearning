@@ -10,7 +10,7 @@ export class Movie {
   @PrimaryGeneratedColumn()
   id!: number;
   @Column()
-  name!: string;
+  title!: string;
   @Column()
   releaseYear!: number;
   @CreateDateColumn()

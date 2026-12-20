@@ -11,4 +11,13 @@ export class MovieService {
     @InjectRepository(Movie)
     private readonly movieRepository: Repository<Movie>,
   ) {}
+
+  async findAll():Promise<Movie[]> {
+    return await this.movieRepository.find();
+  }
+
+  async create(dto:CreateMovieDto):Promise<Movie>{
+    const movie = this.movieRepository.create(dto)
+    return await this.movieRepository.save(movie)
+  }
 }
