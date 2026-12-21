@@ -12,8 +12,8 @@ export class MovieController {
   }
 
   @Get(':id')
-  async findById(@Param('id') id: number) {
-    return this.movieService.findById(+id);
+  async findById(@Param('id') id: string) {
+    return this.movieService.findById(id);
   }
 
   @Post()
@@ -22,12 +22,12 @@ export class MovieController {
   }
 
   @Put(':id')
-  async update(@Param('id') id: number ,@Body() dto: UpdateMovieDto) {
-    return this.movieService.update(+id, dto);
+  async update(@Param('id') id: string ,@Body() dto: UpdateMovieDto) {
+    return this.movieService.update(id, dto);
   }
 
   @Delete(':id')
-  async deleteFilm(@Param('id') id: number) {
-    return this.movieService.deleteFilm(+id);
+  async deleteFilm(@Param('id') id: string) {
+    return this.movieService.deleteFilm(id);
   }
 }

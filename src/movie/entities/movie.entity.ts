@@ -1,23 +1,63 @@
+import { text } from 'stream/consumers';
 import {
   Column,
   Entity,
   PrimaryGeneratedColumn,
   CreateDateColumn,
+  PrimaryColumn,
+  Generated,
 } from 'typeorm';
+
+export enum Genre{
+  DRAMA = 'drama',
+  HOROR = 'horor',
+  KOMEDIA = 'komedia'
+}
 
 @Entity({ name: 'movies' })
 export class Movie {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn()
+  @Generated('uuid')
+  id!: string;
 
-  @Column()
+  @Column({
+    type: 'varchar',
+    length: 128
+  })
   title!: string;
-  
-  @Column({default: false})
-  isPublick: boolean
 
-  @Column()
+  @Column({
+    type: 'enum',
+    enum: Genre,
+    array: true,
+    default: [Genre.KOMEDIA]
+  })
+  genre: Genre[]
+
+  @Column({
+    type: 'text',
+    nullable: true
+  })
+  description: string
+
+  @Column({
+    type: 'boolean',
+    default: false
+  })
+  isPublic: boolean
+
+  @Column({
+    unsigned: true,
+  })
   releaseYear!: number;
+
+  @Column({
+    type: 'decimal',
+    precision: 3,
+    scale: 1,
+    default: 0.0
+  })
+  rating: number
 
   @CreateDateColumn()
   createdAt: Date;

@@ -13,14 +13,10 @@ export class MovieService {
   ) {}
 
   async findAll():Promise<Movie[]> {
-    return await this.movieRepository.find({
-      where: {
-        isPublick: true,
-      }
-    });
+    return await this.movieRepository.find();
   }
 
-  async findById(id: number): Promise<Movie>{
+  async findById(id: string): Promise<Movie>{
     const film = await this.movieRepository.findOne({ 
       where:{
         id: id
@@ -37,15 +33,15 @@ export class MovieService {
     return await this.movieRepository.save(movie)
   }
 
-  async update(id: number, dto: UpdateMovieDto): Promise<Movie> {
+  async update(id: string, dto: UpdateMovieDto): Promise<Movie> {
     const film = await this.findById(id)
     Object.assign(film, dto)
     return this.movieRepository.save(film)
   }
 
-  async deleteFilm(id: number): Promise<number> {
+  async deleteFilm(id: string): Promise<Movie> {
     const film = await this.findById(id)
     await this.movieRepository.remove(film)
-    return film.id
+    return film
   }
 }
