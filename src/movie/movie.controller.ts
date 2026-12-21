@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Param } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Put } from '@nestjs/common';
 import { MovieService } from './movie.service.js';
 import { CreateMovieDto } from './dto/create-movie.dto.js';
 import { UpdateMovieDto } from './dto/update-movie.dto.js';
@@ -19,5 +19,10 @@ export class MovieController {
   @Post()
   async create(@Body() dto: CreateMovieDto) {
     return this.movieService.create(dto);
+  }
+
+  @Put(':id')
+  async update(@Param('id') id: number ,@Body() dto: UpdateMovieDto) {
+    return this.movieService.update(+id, dto);
   }
 }

@@ -36,4 +36,10 @@ export class MovieService {
     const movie = this.movieRepository.create(dto)
     return await this.movieRepository.save(movie)
   }
+
+  async update(id: number, dto: UpdateMovieDto): Promise<Movie> {
+    const film = await this.findById(id)
+    Object.assign(film, dto)
+    return this.movieRepository.save(film)
+  }
 }
