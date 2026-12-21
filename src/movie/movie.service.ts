@@ -42,4 +42,10 @@ export class MovieService {
     Object.assign(film, dto)
     return this.movieRepository.save(film)
   }
+
+  async deleteFilm(id: number): Promise<number> {
+    const film = await this.findById(id)
+    await this.movieRepository.remove(film)
+    return film.id
+  }
 }
