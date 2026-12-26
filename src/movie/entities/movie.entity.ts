@@ -4,25 +4,24 @@ import {
   Entity,
   PrimaryGeneratedColumn,
   CreateDateColumn,
-  PrimaryColumn,
-  Generated,
+  OneToMany,
 } from 'typeorm';
+import { Review } from '../../review/entity/review.entity.js';
 
-export enum Genre{
+export enum Genre {
   DRAMA = 'drama',
   HOROR = 'horor',
-  KOMEDIA = 'komedia'
+  KOMEDIA = 'komedia',
 }
 
 @Entity({ name: 'movies' })
 export class Movie {
-  @PrimaryColumn()
-  @Generated('uuid')
+  @PrimaryGeneratedColumn('uuid')
   id!: string;
 
   @Column({
     type: 'varchar',
-    length: 128
+    length: 128,
   })
   title!: string;
 
@@ -30,21 +29,21 @@ export class Movie {
     type: 'enum',
     enum: Genre,
     array: true,
-    default: [Genre.KOMEDIA]
+    default: [Genre.KOMEDIA],
   })
-  genre: Genre[]
+  genre: Genre[];
 
   @Column({
     type: 'text',
-    nullable: true
+    nullable: true,
   })
-  description: string
+  description: string;
 
   @Column({
     type: 'boolean',
-    default: false
+    default: false,
   })
-  isPublic: boolean
+  isPublic: boolean;
 
   @Column({
     unsigned: true,
@@ -55,9 +54,12 @@ export class Movie {
     type: 'decimal',
     precision: 3,
     scale: 1,
-    default: 0.0
+    default: 0.0,
   })
-  rating: number
+  rating: number;
+
+  @OneToMany(() => Review, (review: Review) => review.movie)
+  reviews!: Review[];
 
   @CreateDateColumn()
   createdAt: Date;

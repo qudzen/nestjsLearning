@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { TaskModule } from './task/task.module.js';
 import { MovieModule } from './movie/movie.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ReviewModule } from './review/review.module.js';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     }),
     TaskModule,
     MovieModule,
+    ReviewModule,
   ],
   controllers: [AppController],
   providers: [AppService],
